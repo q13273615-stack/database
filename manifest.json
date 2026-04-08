@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "English Subtitle Enhancement",
+  "version": "1.0.0",
+  "description": "Extract and save English words with OCR, translate them, and store in Notion",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "English Subtitle Enhancement"
+  },
+  "options_page": "src/options.html"
+}
